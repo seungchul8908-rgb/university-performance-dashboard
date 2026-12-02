@@ -31,4 +31,5 @@ python -m tts_studio serve                                         # 웹 UI http
 ## 바로가기 (더블클릭 실행)
 - Windows: `TTS-Studio.bat` 더블클릭 → 우클릭 > 보내기 > 바탕 화면에 바로 가기 만들기
 - macOS: `TTS-Studio.command` 더블클릭 (처음 한 번은 우클릭 > 열기)
+- 바탕화면 바로가기: `Install-Shortcut.bat`(Windows) / `Install-Shortcut.command`(macOS) 를 한 번 실행
 - 처음 실행 시 필요한 라이브러리를 자동 설치하고, 브라우저가 `http://localhost:7860` 으로 열립니다.

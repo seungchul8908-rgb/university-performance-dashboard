@@ -18,7 +18,7 @@ input,select,button{padding:6px;margin:3px 0}button{padding:10px 18px;font-weigh
 #bar{height:10px;background:#ddd;border-radius:5px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#4a7}</style>
 <h2>TTS Studio — 대본 → 롱폼 음성</h2>
 <p><small>문법: <code># 챕터</code> · <code>[화자] 대사</code> · <code>(쉼 1.5)</code> · 빈 줄=문단</small></p>
-<textarea id=t placeholder="# 1장&#10;[진행자] 안녕하세요..."></textarea>
+<textarea id=t autofocus placeholder="# 1장&#10;[진행자] 안녕하세요..."></textarea>
 <div class=row>엔진 <select id=e><option>edge<option>elevenlabs<option>dummy</select>
 <button onclick=an()>대본 분석</button><span id=info></span></div>
 <div id=v></div><br><button onclick=go()>음성 만들기</button>
