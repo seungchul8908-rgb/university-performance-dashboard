@@ -1,0 +1,5 @@
+{
+  "진행자": {"id": "ko-KR-SunHiNeural", "rate": "+5%"},
+  "게스트": {"id": "ko-KR-InJoonNeural"},
+  "default": {"id": "ko-KR-SunHiNeural"}
+}

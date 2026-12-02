@@ -1,0 +1,29 @@
+# TTS Studio — 대본 → 1시간 롱폼 음성
+
+대본 파일 하나로 mp3 + 자막(SRT/VTT) + 유튜브 챕터 목록을 만듭니다.
+
+## 설치 (ffmpeg 필요)
+```bash
+pip install -r requirements.txt
+```
+
+## 사용
+```bash
+python -m tts_studio check script.txt                              # 길이/화자 분석
+python -m tts_studio run script.txt -e edge --voices voices.json -o out   # 무료 (Edge 신경망 음성)
+ELEVENLABS_API_KEY=... python -m tts_studio run script.txt -e elevenlabs --voices voices.json
+python -m tts_studio serve                                         # 웹 UI http://localhost:7860
+```
+
+## 대본 문법
+`# 챕터` · `[화자] 대사` 또는 `화자: 대사` · `(쉼 1.5)` · 빈 줄=문단 구분
+
+## 엔진
+| 엔진 | 품질 | 비용 | 비고 |
+|---|---|---|---|
+| edge | 좋음(자연스러운 낭독체) | 무료 | 키 불필요, 한국어 SunHi/InJoon/Hyunsu |
+| elevenlabs | 최상 | 유료 | 앞뒤 문맥 전달로 억양 연속성 확보, voice_id는 대시보드에서 복사 |
+| dummy | - | - | 오프라인 파이프라인 테스트용 톤 |
+
+## 롱폼 안정성
+문장 단위 병렬 합성 · 청크별 디스크 캐시(중단 후 같은 명령 재실행 시 이어하기) · 지수 백오프 재시도 · 앞뒤 무음 트림 · -16 LUFS 정규화 · MP3 챕터 메타데이터.
