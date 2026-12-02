@@ -33,3 +33,12 @@ python -m tts_studio serve                                         # 웹 UI http
 - macOS: `TTS-Studio.command` 더블클릭 (처음 한 번은 우클릭 > 열기)
 - 바탕화면 바로가기: `Install-Shortcut.bat`(Windows) / `Install-Shortcut.command`(macOS) 를 한 번 실행
 - 처음 실행 시 필요한 라이브러리를 자동 설치하고, 브라우저가 `http://localhost:7860` 으로 열립니다.
+
+## 영상(슬라이드 + 자막) 자동 제작
+```bash
+python -m tts_studio run script.txt -e edge --voices voices.json -o out --video --images card --resolution 720p
+```
+- 음성 길이에 맞춰 장면(기본 약 25초)으로 나누고, 장면마다 16:9 이미지를 만들어 천천히 줌인/아웃하는 슬라이드 영상을 만듭니다. 자막은 영상에 입혀집니다.
+- `--images card`: 무료·오프라인(챕터 제목 + 핵심 문장 카드). `pollinations`: 무료 AI 이미지(키 불필요, 느리고 품질 편차). `openai`: `OPENAI_API_KEY` 필요(유료, 고품질).
+- `ANTHROPIC_API_KEY` 가 있으면 Claude 가 장면별 영어 이미지 프롬프트를 만들어 이미지가 내용과 더 잘 맞습니다. 없으면 규칙 기반.
+- 결과: `out/output.mp4`, `scenes.json`(장면별 프롬프트 — 고쳐서 이미지를 다시 만들 수 있음), `images/`(캐시, 재실행 시 이어하기).

@@ -112,7 +112,7 @@ def synthesize(script_text: str, engine: Engine, voices: dict[str, Voice], out_d
             sil_cache[sec] = p
         return sil_cache[sec]
 
-    seq: list[str] = []; subs: list[tuple[float, float, str, str]] = []; chapters: list[tuple[float, str]] = []
+    seq: list[str] = []; subs: list[tuple[float, float, str, str]] = []; timeline: list[dict] = []; chapters: list[tuple[float, str]] = []
     t = 0.0; prev_sp = None
     for i, s in enumerate(segs):
         if s.kind == "chapter":
@@ -124,7 +124,8 @@ def synthesize(script_text: str, engine: Engine, voices: dict[str, Voice], out_d
             if prev_sp and prev_sp != s.speaker:
                 seq.append(sil(opts.gap_speaker)); t += opts.gap_speaker
             d = _duration(wav_of[i]); seq.append(wav_of[i])
-            subs.append((t, t + d, s.speaker, s.text)); t += d
+            subs.append((t, t + d, s.speaker, s.text))
+            timeline.append({"start": t, "end": t + d, "speaker": s.speaker, "text": s.text, "chapter": s.chapter, "para_end": s.para_end}); t += d
             gap = opts.gap_paragraph if s.para_end else opts.gap_sentence
             seq.append(sil(gap)); t += gap; prev_sp = s.speaker
 
@@ -152,6 +153,7 @@ def synthesize(script_text: str, engine: Engine, voices: dict[str, Voice], out_d
     def yts(x): h, r = divmod(int(x), 3600); m, s = divmod(r, 60); return f"{h}:{m:02d}:{s:02d}" if h else f"{m:02d}:{s:02d}"
     yt.write_text("\n".join(f"{yts(a)} {c}" for a, c in ([(0, "시작")] if chapters and chapters[0][0] > 5 else []) + chapters) + "\n", encoding="utf-8")
 
+    (out_dir / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1), encoding="utf-8")
     result = {"mp3": str(mp3), "srt": str(srt), "vtt": str(vtt), "chapters": str(yt),
               "duration_sec": _duration(str(mp3)), "chunks": total}
     (out_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

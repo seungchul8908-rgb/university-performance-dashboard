@@ -21,6 +21,10 @@ input,select,button{padding:6px;margin:3px 0}button{padding:10px 18px;font-weigh
 <textarea id=t autofocus placeholder="# 1장&#10;[진행자] 안녕하세요..."></textarea>
 <div class=row>엔진 <select id=e><option>edge<option>elevenlabs<option>dummy</select>
 <button onclick=an()>대본 분석</button><span id=info></span></div>
+<div class=row><label><input type=checkbox id=vid checked> 영상(mp4)도 만들기</label>
+이미지 <select id=im><option value=card>카드(무료·오프라인)<option value=pollinations>AI 무료(Pollinations)<option value=openai>AI 유료(OpenAI 키 필요)</select>
+화질 <select id=rs><option>720p<option>1080p<option>480p</select></div>
+<div class=row>스타일 <input id=sty size=60 value="clean modern editorial illustration, soft cinematic lighting"></div>
 <div id=v></div><br><button onclick=go()>음성 만들기</button>
 <p><div id=bar><i></i></div><div id=st></div><div id=dl></div>
 <script>
@@ -29,11 +33,11 @@ async function an(){const r=await(await fetch('/analyze',{method:'POST',headers:
 sp=r.speakers;$('info').textContent=`청크 ${r.chunks}개 · 예상 ${r.minutes.toFixed(1)}분`;
 $('v').innerHTML=sp.map(s=>`<div class=row><b style="width:90px">${s}</b>voice id <input data-s="${s}" value="ko-KR-SunHiNeural" size=34> 속도 <input data-r="${s}" value="+0%" size=5></div>`).join('')}
 async function go(){await an();const voices={};document.querySelectorAll('[data-s]').forEach(i=>{voices[i.dataset.s]={id:i.value,rate:document.querySelector(`[data-r="${i.dataset.s}"]`).value}});
-const j=await(await fetch('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('t').value,engine:$('e').value,voices})})).json();
+const j=await(await fetch('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('t').value,engine:$('e').value,voices,video:$('vid').checked,images:$('im').value,res:$('rs').value,style:$('sty').value})})).json();
 if(j.error){$('st').textContent=j.error;return}poll(j.id)}
 async function poll(id){const j=await(await fetch('/status/'+id)).json();$('bar').firstChild.style.width=(100*j.done/Math.max(1,j.total))+'%';
-$('st').textContent=j.state+` ${j.done}/${j.total}`+(j.error?' '+j.error:'');
-if(j.state=='done'){$('dl').innerHTML=['mp3','srt','vtt','chapters.txt'].map(x=>`<a href="/files/${id}/output.${x}">${x}</a>`).join(' · ')}
+$('st').textContent=(j.stage||'')+' '+j.state+` ${j.done}/${j.total}`+(j.error?' '+j.error:'');
+if(j.state=='done'){$('dl').innerHTML=['mp4','mp3','srt','vtt','chapters.txt'].map(x=>`<a href="/files/${id}/output.${x}">${x}</a>`).join(' · ')}
 else if(j.state!='error')setTimeout(()=>poll(id),1500)}
 </script>"""
 
@@ -63,8 +67,13 @@ def start():
 
     def run():
         try:
-            def prog(done, total, _): job.update(done=done, total=total)
+            def prog(done, total, _): job.update(stage="음성", done=done, total=total)
             synthesize(d["text"], eng, voices, ROOT / jid, Options(), prog)
+            if d.get("video"):
+                from .video import make_video
+                def vprog(stage, done, total): job.update(stage=stage, done=done, total=total)
+                make_video(ROOT / jid, "output", d.get("images", "card"), d.get("style") or "clean modern illustration",
+                           "", d.get("res", "720p"), 24, "zoom", True, 25.0, progress=vprog)
             job["state"] = "done"
         except Exception as e:
             job.update(state="error", error=str(e))
