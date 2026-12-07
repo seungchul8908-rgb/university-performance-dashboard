@@ -30,8 +30,8 @@ def arrow(x1, y1, x2, y2, both=True, col=GRAY):
 def tab(y, h, txt, fill):
     add(f'<rect x="40" y="{y}" width="150" height="{h}" rx="12" fill="{fill}"/>')
     add(f'<text x="115" y="{y+h/2+9}" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">{txt}</text>')
-def label(x, y, txt, anchor="middle", size=21, col=GRAY):
-    add(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{col}" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">{txt}</text>')
+def label(x, y, txt, anchor="middle", size=21, col=GRAY, halo="#fff"):
+    add(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{col}" stroke="{halo}" stroke-width="12" stroke-linejoin="round" paint-order="stroke">{txt}</text>')
 
 add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="{FONT}">')
 add(f'<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{GRAY}"/></marker></defs>')
@@ -50,7 +50,7 @@ arrow(760, 375, 990, 375); label(875, 350, TEXT["l_h"], size=19)
 arrow(560, 200, 560, 300); label(580, 258, TEXT["l_v1"], "start"); arrow(1190, 200, 1190, 300); label(1210, 258, TEXT["l_v2"], "start")
 # 3단: 실행 컨테이너
 add(f'<rect x="230" y="560" width="1290" height="200" rx="20" fill="{TEAL_L}" stroke="{TEAL}" stroke-width="2.5" stroke-dasharray="10 7"/>')
-label(260, 592, TEXT["container"], "start", 21, TEAL)
+label(260, 592, TEXT["container"], "start", 21, TEAL, halo=TEAL_L)
 for i, (t, s) in enumerate(TEXT["units"]):
     box(260 + i * 435, 612, 360, 120, "#fff", t, s, tc=INK, sc=GRAY, stroke=TEAL, ts=32, ss=21)
 arrow(1130, 450, 1130, 560, both=False); label(1115, 512, TEXT["l_down"], "end")

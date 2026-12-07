@@ -33,7 +33,7 @@
 <line x1="1190" y1="200" x2="1190" y2="300" stroke="#5B6B7A" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
 <text x="1210" y="258" text-anchor="start" font-size="21" fill="#5B6B7A" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">추진현황 보고 / 지시·승인</text>
 <rect x="230" y="560" width="1290" height="200" rx="20" fill="#EAF3F5" stroke="#2A7F8E" stroke-width="2.5" stroke-dasharray="10 7"/>
-<text x="260" y="592" text-anchor="start" font-size="21" fill="#2A7F8E" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">성과지표 책임 단위</text>
+<text x="260" y="592" text-anchor="start" font-size="21" fill="#2A7F8E" stroke="#EAF3F5" stroke-width="12" stroke-linejoin="round" paint-order="stroke">성과지표 책임 단위</text>
 <rect x="260" y="612" width="360" height="120" rx="16" fill="#fff" stroke="#2A7F8E" stroke-width="2.5"/>
 <text x="440.0" y="666.0" text-anchor="middle" font-size="32" font-weight="700" fill="#1B2733">단과대학·학과</text>
 <text x="440.0" y="704.0" text-anchor="middle" font-size="21" fill="#5B6B7A">교육·연구 지표 실적</text>
