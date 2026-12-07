@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Pretendard, 'Malgun Gothic', 'Noto Sans CJK KR', 'Nanum Gothic', 'WenQuanYi Zen Hei', sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6B7A"/></marker></defs>
+<rect width="1600" height="1000" fill="#fff"/>
+<rect x="40" y="50" width="150" height="150" rx="12" fill="#1F3A5F"/>
+<text x="115" y="134.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">의사결정</text>
+<rect x="40" y="300" width="150" height="150" rx="12" fill="#2A7F8E"/>
+<text x="115" y="384.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">총괄·평가</text>
+<rect x="40" y="560" width="150" height="200" rx="12" fill="#6FA9B5"/>
+<text x="115" y="669.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">실행</text>
+<rect x="40" y="830" width="150" height="130" rx="12" fill="#E9A23B"/>
+<text x="115" y="904.0" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">추진 절차</text>
+<line x1="40" y1="250" x2="1560" y2="250" stroke="#D5DEE5" stroke-width="2" stroke-dasharray="6 8"/>
+<line x1="40" y1="505" x2="1560" y2="505" stroke="#D5DEE5" stroke-width="2" stroke-dasharray="6 8"/>
+<line x1="40" y1="790" x2="1560" y2="790" stroke="#D5DEE5" stroke-width="2" stroke-dasharray="6 8"/>
+<rect x="360" y="50" width="400" height="150" rx="16" fill="#1F3A5F" stroke="none" stroke-width="2.5"/>
+<text x="560.0" y="119.0" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">대학발전계획위원회</text>
+<text x="560.0" y="157.0" text-anchor="middle" font-size="22" fill="#E3EEF3">발전계획 심의·의결</text>
+<rect x="990" y="50" width="400" height="150" rx="16" fill="#1F3A5F" stroke="none" stroke-width="2.5"/>
+<text x="1190.0" y="119.0" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">총장</text>
+<text x="1190.0" y="157.0" text-anchor="middle" font-size="22" fill="#E3EEF3">성과관리 최종 책임</text>
+<line x1="760" y1="125" x2="990" y2="125" stroke="#5B6B7A" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="875" y="108" text-anchor="middle" font-size="21" fill="#5B6B7A" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">심의·보고</text>
+<rect x="360" y="300" width="400" height="150" rx="16" fill="#2A7F8E" stroke="none" stroke-width="2.5"/>
+<text x="560.0" y="369.0" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">성과평가위원회</text>
+<text x="560.0" y="407.0" text-anchor="middle" font-size="22" fill="#E3EEF3">성과평가 심의·확정</text>
+<rect x="990" y="300" width="400" height="150" rx="16" fill="#2A7F8E" stroke="none" stroke-width="2.5"/>
+<text x="1190.0" y="369.0" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">기획처</text>
+<text x="1190.0" y="407.0" text-anchor="middle" font-size="22" fill="#E3EEF3">성과평가 총괄·간사</text>
+<line x1="760" y1="375" x2="990" y2="375" stroke="#5B6B7A" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="875" y="350" text-anchor="middle" font-size="19" fill="#5B6B7A" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">평가 요청 / 결과 제출</text>
+<line x1="560" y1="200" x2="560" y2="300" stroke="#5B6B7A" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="580" y="258" text-anchor="start" font-size="21" fill="#5B6B7A" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">평가결과 보고 / 심의·의결</text>
+<line x1="1190" y1="200" x2="1190" y2="300" stroke="#5B6B7A" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="1210" y="258" text-anchor="start" font-size="21" fill="#5B6B7A" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">추진현황 보고 / 지시·승인</text>
+<rect x="230" y="560" width="1290" height="200" rx="20" fill="#EAF3F5" stroke="#2A7F8E" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="260" y="592" text-anchor="start" font-size="21" fill="#2A7F8E" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">성과지표 책임 단위</text>
+<rect x="260" y="612" width="360" height="120" rx="16" fill="#fff" stroke="#2A7F8E" stroke-width="2.5"/>
+<text x="440.0" y="666.0" text-anchor="middle" font-size="32" font-weight="700" fill="#1B2733">단과대학·학과</text>
+<text x="440.0" y="704.0" text-anchor="middle" font-size="21" fill="#5B6B7A">교육·연구 지표 실적</text>
+<rect x="695" y="612" width="360" height="120" rx="16" fill="#fff" stroke="#2A7F8E" stroke-width="2.5"/>
+<text x="875.0" y="666.0" text-anchor="middle" font-size="32" font-weight="700" fill="#1B2733">행정·지원부서</text>
+<text x="875.0" y="704.0" text-anchor="middle" font-size="21" fill="#5B6B7A">행정·재정 지표 실적</text>
+<rect x="1130" y="612" width="360" height="120" rx="16" fill="#fff" stroke="#2A7F8E" stroke-width="2.5"/>
+<text x="1310.0" y="666.0" text-anchor="middle" font-size="32" font-weight="700" fill="#1B2733">부설·연구기관</text>
+<text x="1310.0" y="704.0" text-anchor="middle" font-size="21" fill="#5B6B7A">산학·연구 지표 실적</text>
+<line x1="1130" y1="450" x2="1130" y2="560" stroke="#5B6B7A" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="1115" y="512" text-anchor="end" font-size="21" fill="#5B6B7A" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">목표·지표 배정</text>
+<line x1="1250" y1="560" x2="1250" y2="450" stroke="#5B6B7A" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="1265" y="512" text-anchor="start" font-size="21" fill="#5B6B7A" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke">실적 입력·제출</text>
+<path d="M230,830 L515,830 L555,895 L515,960 L230,960 L270,895 z" fill="#FBE3B8"/>
+<text x="400" y="885" text-anchor="middle" font-size="30" font-weight="700" fill="#1B2733">① 계획 수립</text>
+<text x="400" y="923" text-anchor="middle" font-size="19" fill="#1B2733">발전계획·성과지표 확정</text>
+<path d="M555,830 L840,830 L880,895 L840,960 L555,960 L595,895 z" fill="#F7D08E"/>
+<text x="725" y="885" text-anchor="middle" font-size="30" font-weight="700" fill="#1B2733">② 실적 점검</text>
+<text x="725" y="923" text-anchor="middle" font-size="19" fill="#1B2733">연 단위 실적 입력·검증</text>
+<path d="M880,830 L1165,830 L1205,895 L1165,960 L880,960 L920,895 z" fill="#F2BD64"/>
+<text x="1050" y="885" text-anchor="middle" font-size="30" font-weight="700" fill="#1B2733">③ 성과 평가</text>
+<text x="1050" y="923" text-anchor="middle" font-size="19" fill="#1B2733">평가위원회 심의·평가</text>
+<path d="M1205,830 L1490,830 L1530,895 L1490,960 L1205,960 L1245,895 z" fill="#E9A23B"/>
+<text x="1375" y="885" text-anchor="middle" font-size="30" font-weight="700" fill="#1B2733">④ 환류·개선</text>
+<text x="1375" y="923" text-anchor="middle" font-size="19" fill="#1B2733">결과 보고·차기 계획 반영</text>
+</svg>
